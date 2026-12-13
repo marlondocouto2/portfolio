@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI model reviewer · Marlon Do Couto</title>
+  <title>AI model reviewer prototype · Marlon Do Couto</title>
   <meta name="description" content="An AI agent reviews an FX margin model every week: it diagnoses, backtests, tunes and recommends, within guardrails. Compared with plain automation over replayed weeks. Interactive results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/steward.js?v=2026-11-26g"></script>
+  <script defer src="assets/steward.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Daily forecast</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
         <a href="cash-flow.html">Unusual days</a>
         <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html">Pricing test</a>
-        <a href="ai-steward.html" aria-current="page">AI reviewer</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html" aria-current="page">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -31,11 +31,24 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Project 5 · AI</div>
-      <h1>AI model reviewer</h1>
-      <p class="lead"><strong>The problem:</strong> a forecasting model can go stale as markets change. Someone has to check it regularly and decide whether to keep it or replace it, and that takes a data scientist's time every week.</p>
-      <p class="lead"><strong>What I built:</strong> an AI (Claude) that does the weekly review of the <a href="fx-margin.html">Project 3</a> model. It looks at what changed, tests a few alternatives and recommends keep or replace. A fixed safety rule then decides whether a replacement is allowed (the AI can't change that rule), and a person gives the final approval.</p>
-      <p class="lead"><strong>The result:</strong> starting from a weak model, the AI improved it the most of four methods, with half the work. Starting from a strong model, it rightly left it alone. It's an early result: 16 weeks tested.</p>
+      <div class="eyebrow">Project 5 · AI prototype</div>
+      <h1>Can an AI agent manage our models and brief the team?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>Every week: keep the current forecasting model, or replace it with a better one? Models go stale as markets change, and checking them takes a data scientist's time.</dd>
+        <dt>Who it's for</dt>
+        <dd>Product and data teams that own models in production, and the business stakeholders who need to know what changed and why.</dd>
+        <dt>The trade-off</dt>
+        <dd>Automate fully and you risk swapping in a model that only looked good by luck; review everything by hand and it costs time every week.</dd>
+        <dt>What I built</dt>
+        <dd>A prototype where an AI agent (Claude) does the weekly review of the <a href="fx-margin.html">Project 3</a> model: it checks what changed, tests a few alternatives on a fixed budget, recommends keep or replace, and writes a plain-language memo whose numbers are checked against the record.</dd>
+        <dt>Safety by design</dt>
+        <dd>A fixed rule, which the AI can't change, decides whether a replacement is allowed, using weeks the AI never saw. A person approves every replacement.</dd>
+        <dt>The impact</dt>
+        <dd class="impact">Starting from a weak model, the AI improved it the most of four methods, with half the tests. Starting from a strong one, it rightly left it alone. It ran at no extra cost. An early result: 16 weeks tested.</dd>
+        <dt>What I'd do next</dt>
+        <dd>Test it on more weeks, let the safety rule wait for more evidence before blocking a weak model's fix, and pilot it alongside a person before trusting it on its own.</dd>
+      </dl>
       <div class="links">
         <a class="button" href="https://github.com/marlondocouto2/ai-model-steward">Code on GitHub</a>
         <a class="button" href="https://github.com/marlondocouto2/ai-model-steward/blob/main/AGENT.md">The AI's instructions</a>

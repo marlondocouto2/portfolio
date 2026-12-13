@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daily payment forecast · Marlon Do Couto</title>
+  <title>Daily cash planning · Marlon Do Couto</title>
   <meta name="description" content="A simple daily payment forecast, 35% more accurate than copying last week, so a payments company can hold $10.7M less cash a day. Interactive results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/weekday.js?v=2026-11-26g"></script>
+  <script defer src="assets/weekday.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html" aria-current="page">Daily forecast</a>
+        <a href="weekday-seasonal.html" aria-current="page">Cash planning</a>
         <a href="cash-flow.html">Unusual days</a>
         <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html">Pricing test</a>
-        <a href="ai-steward.html">AI reviewer</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -31,11 +31,22 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Project 1 · Forecasting</div>
-      <h1>Daily payment forecast</h1>
-      <p class="lead"><strong>The problem:</strong> a payments company has to set aside cash every morning for that day's payments. Too little and it runs short; too much and money sits idle.</p>
-      <p class="lead"><strong>What I built:</strong> a simple forecast. Take the recent average, then adjust it for the day of the week and for paydays.</p>
-      <p class="lead"><strong>The result:</strong> 35% more accurate than copying last week, so the company can keep $10.7M less cash on hand each day.</p>
+      <div class="eyebrow">Project 1 · Cash planning</div>
+      <h1>How much cash should we hold each day?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>How much cash a payments company sets aside every morning to cover that day's customer payments.</dd>
+        <dt>Who it's for</dt>
+        <dd>The treasury team, which funds the payment accounts each day.</dd>
+        <dt>The trade-off</dt>
+        <dd>Too little and payments fail; too much and money sits idle instead of earning interest.</dd>
+        <dt>What I built</dt>
+        <dd>A simple forecast: the recent average, adjusted for the day of the week and for paydays. Tested on a full year as if it were live, using only what was known each day.</dd>
+        <dt>The impact</dt>
+        <dd class="impact">35% more accurate than copying last week, so the company holds $10.7M less cash a day, with the same protection against running short (95 days out of 100).</dd>
+        <dt>What I'd do next</dt>
+        <dd>Handle the unusual days that still cause big misses, like spikes and holidays (that's <a href="cash-flow.html">Project 2</a>), and alert the team when a forecast looks unreliable.</dd>
+      </dl>
       <div class="links">
         <a class="button" href="https://github.com/marlondocouto2/weekday-seasonal-forecaster">Code on GitHub</a>
         <a class="button" href="https://github.com/marlondocouto2/weekday-seasonal-forecaster/blob/main/METHODOLOGY.md">Methodology</a>
