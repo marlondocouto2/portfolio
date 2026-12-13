@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marlon Do Couto · Data science portfolio</title>
-  <meta name="description" content="Data science projects by Marlon Do Couto, built from scratch on synthetic and public data, with interactive results. Current focus: forecasting.">
+  <title>Marlon Do Couto · Product and data portfolio</title>
+  <meta name="description" content="Product and data projects by Marlon Do Couto: real kinds of payments problems (cash planning, risk, pricing, AI) recreated with simulated data, with interactive results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
+  <script defer src="assets/hero.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,11 +17,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./" aria-current="page">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Daily forecast</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
         <a href="cash-flow.html">Unusual days</a>
         <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html">Pricing test</a>
-        <a href="ai-steward.html">AI reviewer</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -29,50 +30,67 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Data science portfolio</div>
-      <h1>Models you can explain, measured in dollars</h1>
+      <div class="eyebrow">Product · Data · Payments</div>
+      <h1>I turn messy data into product decisions</h1>
+      <figure class="hero-visual" aria-label="Animated example from Project 1: eight weeks of daily payments, the forecast through them, and the cash to hold each day">
+        <div class="hv-head">
+          <span class="hv-tag">Live example · Project 1</span>
+          <button class="hv-replay" type="button" aria-label="Replay the animation">↻ Replay</button>
+        </div>
+        <svg id="hero-chart" viewBox="0 0 960 400" role="img" aria-hidden="true"></svg>
+        <ol class="hv-steps">
+          <li data-step="1"><span>1</span>Messy data</li>
+          <li data-step="2"><span>2</span>Forecast</li>
+          <li data-step="3"><span>3</span>Decision</li>
+        </ol>
+      </figure>
       <!-- Edit this paragraph to introduce yourself. -->
       <p class="lead">
-        I build forecasting and decision models for payments companies, and explain them in plain
-        terms. Each project starts with the simplest model that works, improves it one step at a time,
-        and shows what each step is worth in dollars.
+        I work in payments, where I start from the decision a team needs to make, test the options with data,
+        and explain the trade-offs in plain terms, so people can act on them.
+      </p>
+      <p class="note">
+        <strong>About the data:</strong> each project uses simulated data to recreate the kind of problem
+        I've worked on in payments: what needed deciding, the options, the trade-offs and the result.
+        Nothing comes from an employer. Real public data is labelled where it's used.
       </p>
       <div class="links">
-        <a class="button primary" href="ai-steward.html">See the latest project</a>
-        <a class="button" href="https://github.com/marlondocouto2">GitHub</a>
+        <a class="button primary" href="#projects">See the projects</a>
+        <a class="button" href="about.html">About me</a>
+        <a class="button" href="assets/Marlon_Do_Couto_CV.pdf" download>Download CV</a>
       </div>
     </section>
 
-    <h2>Projects</h2>
+    <h2 id="projects">Projects</h2>
     <div class="cards">
       <a class="card" href="weekday-seasonal.html">
-        <span class="tag">Project 1 · Forecasting</span>
-        <h3>Daily payment forecast</h3>
-        <p>Predicts how much money a payments company needs each day, using the day of the week and paydays.</p>
-        <div class="metric">35% more accurate<small>than copying last week · $10.7M less cash on hand a day</small></div>
+        <span class="tag">Project 1 · Cash planning</span>
+        <h3>How much cash should we hold each day?</h3>
+        <p>Too little and payments fail; too much and money sits idle. A forecast based on weekdays and paydays sets the daily amount.</p>
+        <div class="metric">$10.7M less<small>cash held a day than just copying last week, with the same protection</small></div>
       </a>
       <a class="card" href="cash-flow.html">
-        <span class="tag">Project 2 · Forecasting</span>
-        <h3>Handling unusual days</h3>
-        <p>Improves Project 1 for the days that break it: random spikes, payroll days and holidays.</p>
-        <div class="metric">38% more accurate<small>than Project 1 · $10.5M less cash on hand a day</small></div>
+        <span class="tag">Project 2 · Cash planning</span>
+        <h3>What about the days that break the plan?</h3>
+        <p>Spikes, payroll days and holidays caused the biggest misses. Handling them separately made the plan reliable on the days that matter.</p>
+        <div class="metric">38% smaller misses<small>than Project 1 when spikes and holidays hit, so another $10.5M a day freed up</small></div>
       </a>
       <a class="card" href="fx-margin.html">
         <span class="tag">Project 3 · Risk</span>
-        <h3>Currency profit and risk</h3>
-        <p>Predicts the profit on each currency transfer, using real exchange rates, and how bad a bad day can get.</p>
-        <div class="metric">94% of days<small>inside the predicted risk range, as designed</small></div>
+        <h3>How bad can a bad currency day get?</h3>
+        <p>We earn on every currency transfer, but rates move. Knowing the likely worst day per route lets finance plan reserves and set prices with confidence.</p>
+        <div class="metric">94% of days<small>landed inside the predicted range, so it can be trusted for planning</small></div>
       </a>
       <a class="card" href="fx-pricing.html">
-        <span class="tag">Project 4 · Experiments</span>
-        <h3>Pricing experiment</h3>
-        <p>Tests whether raising the exchange fee earns more without driving customers away.</p>
-        <div class="metric">+16% profit<small>with separate prices for small and large senders, vs +11% with one price</small></div>
+        <span class="tag">Project 4 · Pricing</span>
+        <h3>Should we raise the fee, and for whom?</h3>
+        <p>A higher fee earns more per transfer but drives some customers away. The experiment measured both, so the business can choose how far to raise it, if at all.</p>
+        <div class="metric">+16% profit<small>with separate prices for small and large senders, and half the drop in money sent (−11% vs −22% with one price)</small></div>
       </a>
       <a class="card" href="ai-steward.html">
-        <span class="tag">Project 5 · AI</span>
-        <h3>AI model reviewer</h3>
-        <p>An AI checks a forecasting model every week and recommends keeping or replacing it, under safety rules it can't break.</p>
+        <span class="tag">Project 5 · AI prototype</span>
+        <h3>Can an AI agent manage our models and brief the team?</h3>
+        <p>A prototype for product teams: every week an AI agent tests the model, recommends keeping or replacing it within safety rules, and writes a plain-language memo for stakeholders.</p>
         <div class="metric">Best of 4 methods<small>at improving a weak model, with half the work · an early result</small></div>
       </a>
       <a class="card" href="foundations.html">
@@ -91,18 +109,18 @@
       </a>
     </div>
 
-    <h2>How each project is built</h2>
+    <h2>How I approach a problem</h2>
     <ol class="steps">
-      <li><strong>Start with data where I know the right answer</strong>, so I can check the model got it right. Then repeat on real data.</li>
-      <li><strong>Start with the simplest model</strong>, and compare it with obvious shortcuts like "same as last week".</li>
-      <li><strong>Improve one thing at a time</strong>, so it's clear what each step adds.</li>
-      <li><strong>Test on past data as if it were live</strong>: the model only ever sees data up to the day it forecasts.</li>
-      <li><strong>Show the result in dollars</strong>, like how much less cash a company needs to keep on hand.</li>
+      <li><strong>Start from the decision</strong>: who has to make it, how often, and what a wrong call costs.</li>
+      <li><strong>Agree how to measure success</strong> in business terms: dollars, customers or risk.</li>
+      <li><strong>Beat the simple option first</strong>, like "same as last week", before building anything complex.</li>
+      <li><strong>Test it as if it were live</strong>, using only what was known at the time.</li>
+      <li><strong>Explain the trade-off and the next step</strong>, in plain terms, so the team can act on it.</li>
     </ol>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Most data here is simulated, so the right answer is known; real data is labelled on each page. Code for every project is on <a href="https://github.com/marlondocouto2">GitHub</a>.</div>
+    <div class="wrap">Projects use simulated data that recreates real kinds of problems, so the right answer is known; real public data is labelled on each page. Code for every project is on <a href="https://github.com/marlondocouto2">GitHub</a>.</div>
   </footer>
 </body>
 </html>

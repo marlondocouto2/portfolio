@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Currency profit and risk · Marlon Do Couto</title>
+  <title>Currency risk planning · Marlon Do Couto</title>
   <meta name="description" content="Two-stage FX margin forecaster: an EWMA trend, then gradient boosting on what the trend misses, with a calibrated margin-at-risk band. Real FX data, interactive results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/fxmargin.js?v=2026-11-26g"></script>
+  <script defer src="assets/fxmargin.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Daily forecast</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
         <a href="cash-flow.html">Unusual days</a>
         <a href="fx-margin.html" aria-current="page">Currency risk</a>
-        <a href="fx-pricing.html">Pricing test</a>
-        <a href="ai-steward.html">AI reviewer</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -32,10 +32,21 @@
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Project 3 · Risk</div>
-      <h1>Currency profit and risk</h1>
-      <p class="lead"><strong>The problem:</strong> a money-transfer company quotes customers an exchange rate with a small fee built in (the markup), then buys the currency a day or two later. If the currency moves in between, the profit on the transfer shrinks, sometimes below zero.</p>
-      <p class="lead"><strong>What I built:</strong> a forecast of each day's profit margin, in two steps: a trend, then machine learning to correct what the trend misses. Plus a "bad day" estimate: how low the margin could go on 1 day in 20.</p>
-      <p class="lead"><strong>The result:</strong> the machine-learning step removes 83% of the error that can be predicted at all, and the bad-day estimate holds on 94% of days, as designed. It uses real exchange rates for Mexico, India and Brazil.</p>
+      <h1>How bad can a bad currency day get?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>How much profit to plan on from each currency route, and how much to set aside for the bad days.</dd>
+        <dt>Who it's for</dt>
+        <dd>Finance and pricing teams. The company quotes customers an exchange rate with a small fee built in, then buys the currency a day or two later; if the rate moves in between, the profit shrinks, sometimes below zero.</dd>
+        <dt>The trade-off</dt>
+        <dd>Plan too optimistically and a volatile week eats the profit; pad every route "just in case" and prices get less competitive.</dd>
+        <dt>What I built</dt>
+        <dd>A daily profit forecast per route, using real exchange rates for Mexico, India and Brazil, plus a "bad day" level: how low profit could go on 1 day in 20.</dd>
+        <dt>The impact</dt>
+        <dd class="impact">94% of days landed above the bad-day level, close to the 19 in 20 it was built for, so finance can plan reserves and set prices per route with confidence.</dd>
+        <dt>What I'd do next</dt>
+        <dd>Use the bad-day level to set each route's fee, wider where the currency is volatile (Brazil), and alert the team when a route enters a risky stretch.</dd>
+      </dl>
       <div class="links">
         <a class="button" href="https://github.com/marlondocouto2/fx-margin-forecaster">Code on GitHub</a>
         <a class="button" href="https://github.com/marlondocouto2/fx-margin-forecaster/blob/main/METHODOLOGY.md">Methodology</a>

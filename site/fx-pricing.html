@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pricing experiment · Marlon Do Couto</title>
+  <title>Pricing decision · Marlon Do Couto</title>
   <meta name="description" content="An A/B test of FX markups for a remittance corridor, from design to decision: power, CUPED, sequential testing, segments, demand curves, switchbacks and difference-in-differences. Interactive results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/pricing.js?v=2026-11-26g"></script>
+  <script defer src="assets/pricing.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Daily forecast</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
         <a href="cash-flow.html">Unusual days</a>
         <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html" aria-current="page">Pricing test</a>
-        <a href="ai-steward.html">AI reviewer</a>
+        <a href="fx-pricing.html" aria-current="page">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -31,11 +31,24 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Project 4 · Experiments</div>
-      <h1>Pricing experiment</h1>
-      <p class="lead"><strong>The problem:</strong> a money-transfer company earns most of its money from a small fee built into the exchange rate (the markup). Raising it from 1.5% to 2.0% earns more on each transfer, but some customers will leave. Is it worth it?</p>
-      <p class="lead"><strong>What I built:</strong> an A/B test, where half the customers see the new price and half the old one, designed and analysed from start to finish. The customers are simulated, so their true reaction is known and every method can be checked against it.</p>
-      <p class="lead"><strong>The result:</strong> charging small senders 2.0% and large senders 1.5% gives +16% profit, against +11% for one price for everyone. Large senders are price-sensitive, so it's better to leave their price alone.</p>
+      <div class="eyebrow">Project 4 · Pricing</div>
+      <h1>Should we raise the fee, and for whom?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>Whether to raise the fee built into the exchange rate from 1.5% to 2.0%, for everyone or only some customers, or not at all.</dd>
+        <dt>Who it's for</dt>
+        <dd>The pricing and product teams of a money-transfer company, and finance, which owns the profit target.</dd>
+        <dt>The trade-off</dt>
+        <dd>A higher fee earns more on each transfer, but some customers send less or leave for a competitor.</dd>
+        <dt>What I built</dt>
+        <dd>An A/B test, run from design to decision: half the customers see the new fee, half the old one. Profit is the goal, and the money customers send and how often they come back are guardrails, all agreed before the test started. The customers are simulated, so their true reaction is known.</dd>
+        <dt>The impact</dt>
+        <dd class="impact">Charging small senders 2.0% and keeping large senders at 1.5% gives +16% profit, vs +11% with one price, and halves the drop in money sent (−11% vs −22%).</dd>
+        <dt>How it was run</dt>
+        <dd>No peeking: checking results every day would have turned 5% false alarms into 27%, so the test ran to its planned end.</dd>
+        <dt>What I'd do next</dt>
+        <dd>Test a lower fee for large senders, who shop around the most. The estimated best is near 1.25%, below anything tested so far.</dd>
+      </dl>
       <div class="links">
         <a class="button" href="https://github.com/marlondocouto2/fx-pricing-experiment">Code on GitHub</a>
         <a class="button" href="https://github.com/marlondocouto2/fx-pricing-experiment/blob/main/EXPERIMENT_DESIGN.md">Experiment design</a>

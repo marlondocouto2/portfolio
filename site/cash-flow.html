@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Handling unusual days · Marlon Do Couto</title>
+  <title>Planning for unusual days · Marlon Do Couto</title>
   <meta name="description" content="Five model versions, from a seasonal baseline to Prophet with Fourier seasonality and a Gaussian mixture for spikes. Interactive backtest results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-11-26g">
-  <script src="assets/common.js?v=2026-11-26g"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/cashflow.js?v=2026-11-26g"></script>
+  <script defer src="assets/cashflow.js?v=2026-12-13i"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,11 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Daily forecast</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
         <a href="cash-flow.html" aria-current="page">Unusual days</a>
         <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html">Pricing test</a>
-        <a href="ai-steward.html">AI reviewer</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
         <a href="foundations.html">Foundations</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -31,11 +31,24 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Project 2 · Forecasting</div>
-      <h1>Handling unusual days</h1>
-      <p class="lead"><strong>The problem:</strong> the <a href="weekday-seasonal.html">Project 1</a> forecast works well on ordinary days, but three kinds of day break it: random spikes (a one-off large payment), payroll days (every other Friday) and holidays (a rush before, a drop on the day).</p>
-      <p class="lead"><strong>What I built:</strong> five versions, each fixing one kind of day, all tested the same way, on three money-transfer routes from the U.S.: to Mexico, the Philippines and India.</p>
-      <p class="lead"><strong>The result:</strong> 38% more accurate than Project 1, so the company can keep $10.5M less cash on hand a day.</p>
+      <div class="eyebrow">Project 2 · Cash planning</div>
+      <h1>What about the days that break the plan?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>How much cash to hold on the days the <a href="weekday-seasonal.html">Project 1</a> forecast gets most wrong: random spikes (a one-off large payment), payroll days (every other Friday) and holidays (a rush before, a drop on the day).</dd>
+        <dt>Who it's for</dt>
+        <dd>The treasury team, for whom one badly missed day can mean failed payments or an expensive last-minute transfer.</dd>
+        <dt>The trade-off</dt>
+        <dd>Holding extra cash all year "just in case" is costly; predicting the unusual days lets the extra go only where it's needed.</dd>
+        <dt>What I built</dt>
+        <dd>Five versions, each fixing one kind of day, all tested the same way on a year of three money-transfer routes from the U.S. (to Mexico, the Philippines and India).</dd>
+        <dt>The impact</dt>
+        <dd class="impact">38% smaller misses than Project 1, so the company holds another $10.5M less cash a day.</dd>
+        <dt>Build or buy?</dt>
+        <dd>I also tried a free, ready-made AI forecaster (Chronos-2). Mine wins on these routes, where holidays matter; the ready-made one wins on messier real U.S. Treasury data. The right choice depends on the data.</dd>
+        <dt>What I'd do next</dt>
+        <dd>Keep a separate reserve for random spikes, which no model can predict, and add each route's own holiday calendar.</dd>
+      </dl>
       <div class="links">
         <a class="button" href="https://github.com/marlondocouto2/cash-flow-forecaster">Code on GitHub</a>
         <a class="button" href="https://github.com/marlondocouto2/cash-flow-forecaster/blob/main/METHODOLOGY.md">Methodology</a>
