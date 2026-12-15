@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI context layer for dbt · Marlon Do Couto</title>
+  <meta name="description" content="A Claude skill over a dbt project on DuckDB that answers business questions only from documented metric definitions and mart tables, and shows the SQL behind every number.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-15a">
+  <script src="assets/common.js?v=2026-12-15a"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Marlon Do Couto</a>
+      <nav class="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="about.html">About</a>
+        <details class="nav-menu">
+          <summary class="current">Projects</summary>
+          <div class="nav-menu-list">
+            <a href="weekday-seasonal.html"><span class="num">1</span>Cash planning</a>
+            <a href="cash-flow.html"><span class="num">2</span>Unusual days</a>
+            <a href="fx-margin.html"><span class="num">3</span>Currency risk</a>
+            <a href="fx-pricing.html"><span class="num">4</span>Pricing</a>
+            <a href="ai-steward.html"><span class="num">5</span>AI agent</a>
+            <a href="job-pipeline.html"><span class="num">6</span>AI app</a>
+            <a href="dbt-ai.html" aria-current="page"><span class="num">7</span>AI context layer</a>
+            <hr>
+            <a href="foundations.html"><span class="num">·</span>Foundations</a>
+          </div>
+        </details>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Project 7 · AI context layer</div>
+      <h1>Can an AI give the same revenue number every time?</h1>
+      <dl class="summary">
+        <dt>The problem</dt>
+        <dd>Ask an AI tool "what was our revenue?" and it writes its own query against whatever tables it can see. Two people can get two different numbers for the same question, and neither can tell which one finance would sign off on.</dd>
+        <dt>What I built</dt>
+        <dd>An AI context layer for a dbt project: a Claude skill that answers revenue, order and customer questions using only documented metric definitions and the finished (mart) tables. Raw and staging tables are blocked, and every answer shows the SQL that produced the number.</dd>
+        <dt>Why it matters</dt>
+        <dd class="impact">In this data, "revenue" could be 1,672 or 1,103 AUD depending on which orders you count. The skill fixes one definition (completed orders only, 1,103 AUD) and says which definition it used.</dd>
+      </dl>
+      <div class="links">
+        <a class="button primary" href="https://github.com/marlondocouto2/jaffle-shop-classic">Code on GitHub</a>
+        <a class="button" href="https://github.com/marlondocouto2/jaffle-shop-classic/blob/main/.claude/skills/jaffle-revenue-analyst/SKILL.md">The skill's instructions</a>
+        <a class="button" href="https://github.com/marlondocouto2/jaffle-shop-classic/blob/main/.claude/skills/jaffle-revenue-analyst/references/marts.md">The table documentation</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>What the AI is given</h3>
+      <p class="sub">The context layer is plain text and one small script, kept in the repo next to the dbt models, so it is reviewed and versioned like code.</p>
+      <div class="table-wrap">
+        <table class="text">
+          <thead><tr><th>Piece</th><th>What it tells the AI</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Metric definitions</strong></td><td>One fixed meaning for revenue, gross order value, order count, average order value, returns and payment mix. "Sales" and "how much did we make" map to revenue.</td></tr>
+            <tr><td><strong>Table documentation</strong></td><td>What each column means, what each order status means, which fields are personal data, and known gaps (for example, lifetime value includes returned orders).</td></tr>
+            <tr><td><strong>Query script</strong></td><td>Loads only the two mart tables into a separate in-memory database and accepts SELECT queries only, so staging and raw tables can't be reached even by name.</td></tr>
+            <tr><td><strong>Answer format</strong></td><td>The answer with its unit, the definition used, the exact SQL, and the rows returned. Never a number that didn't come from a query it ran.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>How the layers work</h3>
+      <p class="sub">The dbt project is dbt Labs' public jaffle_shop demo (a made-up online shop), which I set up to run on DuckDB.</p>
+      <div class="table-wrap">
+        <table class="text">
+          <thead><tr><th>Layer</th><th>Tables</th><th>Can the AI use it?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Raw (seeds)</strong></td><td><code>raw_customers</code>, <code>raw_orders</code>, <code>raw_payments</code>: the source data as CSV files.</td><td>No</td></tr>
+            <tr><td><strong>Staging</strong></td><td><code>stg_customers</code>, <code>stg_orders</code>, <code>stg_payments</code>: renamed and cleaned, one per source.</td><td>No</td></tr>
+            <tr><td><strong>Marts</strong></td><td><code>orders</code> (one row per order, with payment amounts by method) and <code>customers</code> (one row per customer, with order history).</td><td>Yes, only these</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>An example answer</h3>
+      <p class="sub">Question: "What was revenue in March 2018?"</p>
+      <div class="prose">
+        <p><strong>Answer:</strong> 279 AUD.<br><strong>Definition used:</strong> Revenue, completed orders only.</p>
+      </div>
+      <pre style="margin:12px 0 0;padding:14px 16px;overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);font-family:var(--mono);font-size:0.85rem;line-height:1.5"><code style="background:none;padding:0">select sum(amount) as revenue
+from orders
+where status = 'completed'
+  and order_date &gt;= '2018-03-01'
+  and order_date &lt;  '2018-04-01'</code></pre>
+    </section>
+
+    <section class="prose">
+      <h2>How I tested it</h2>
+      <ul>
+        <li><strong>A fresh Claude session</strong> answered "What was revenue in March 2018?" with 279 AUD, which matched my own query on the staging models.</li>
+        <li><strong>dbt tests</strong> on the models check that ids are unique and not null, that order statuses and payment methods are from the allowed list, and that every order points to a real customer.</li>
+      </ul>
+
+      <h2>For the technical reader</h2>
+      <ol class="steps">
+        <li><strong>Stack:</strong> dbt Core with the DuckDB adapter; a Claude Code skill (<code>SKILL.md</code> plus a reference file) and a Python query script using the <code>duckdb</code> package.</li>
+        <li><strong>Isolation:</strong> the script attaches the dbt database read-only, copies <code>orders</code> and <code>customers</code> into memory, then detaches it, so other tables don't exist for the query.</li>
+        <li><strong>Drift check:</strong> before its first query the skill prints the live columns, because documentation can fall behind the models (the repo documents one such mismatch).</li>
+        <li><strong>To run it:</strong> <code>pip install dbt-duckdb</code>, <code>dbt seed</code>, <code>dbt run</code>, then ask Claude Code a revenue question in the project folder.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Built on dbt Labs' public jaffle_shop demo project; the shop and its data are made up. <a href="./">Back to all projects</a></div>
+  </footer>
+</body>
+</html>
