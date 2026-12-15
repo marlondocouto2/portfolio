@@ -10,6 +10,7 @@ exported out of each project's backtest results.
 | [Cash-flow forecaster](site/cash-flow.html) | [cash-flow-forecaster](https://github.com/marlondocouto2/cash-flow-forecaster) |
 | [FX margin forecaster](site/fx-margin.html) | [fx-margin-forecaster](https://github.com/marlondocouto2/fx-margin-forecaster) |
 | [FX pricing experiment](site/fx-pricing.html) | [fx-pricing-experiment](https://github.com/marlondocouto2/fx-pricing-experiment) |
+| [Job search pipeline](site/job-pipeline.html) | Base44 app, [live demo](https://job-search-pipeline-demo-d429d30e.base44.app) (sample data) |
 
 ## How it fits together
 
