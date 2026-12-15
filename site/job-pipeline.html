@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job search pipeline app · Marlon Do Couto</title>
+  <meta name="description" content="An AI app built on Base44 that runs a job search like a B2B sales pipeline: weighted pipeline, coverage to target, stage conversion and slipped next steps. Live demo with sample data.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
+  <script src="assets/common.js?v=2026-12-13i"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Marlon Do Couto</a>
+      <nav class="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="about.html">About</a>
+        <a href="weekday-seasonal.html">Cash planning</a>
+        <a href="cash-flow.html">Unusual days</a>
+        <a href="fx-margin.html">Currency risk</a>
+        <a href="fx-pricing.html">Pricing</a>
+        <a href="ai-steward.html">AI agent</a>
+        <a href="job-pipeline.html" aria-current="page">AI app</a>
+        <a href="foundations.html">Foundations</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Project 6 · AI app</div>
+      <h1>Can I run a job search like a B2B sales pipeline?</h1>
+      <dl class="summary">
+        <dt>The decision</dt>
+        <dd>Every week: which roles to apply to, which applications to chase, and whether the pipeline can deliver an offer by the target date, or only feels busy.</dd>
+        <dt>What I built</dt>
+        <dd>An app on Base44, connected to Claude, that tracks each application through its stages (Applied, Screen, Interview, Final round, Offer). Each stage carries an offer probability, so the dashboard shows the weighted pipeline, coverage against the offers still needed, stage conversion, slipped next steps and pace against a weekly target.</dd>
+        <dt>How AI is used</dt>
+        <dd>AI judges, code does the math. The AI marks each requirement in a job posting as met, partly met or not met, and the app turns that into a match score. It tailors the CV using only real bullets, and writes a weekly review from computed facts, flagging any number that isn't in them. A daily Claude agent adds new jobs through MCP.</dd>
+        <dt>An example</dt>
+        <dd class="impact">In the demo, 8 open applications add up to 1.55 expected offers. With 1 offer still needed, coverage is 1.55×, shown rounded as 1.6 on the dashboard.</dd>
+      </dl>
+      <div class="links">
+        <a class="button primary" href="https://job-search-pipeline-demo-d429d30e.base44.app" target="_blank" rel="noopener">Open the demo in a new tab</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Live demo</h3>
+      <p class="sub">Made-up sample data: the companies and the candidate are fictional. Read-only, and the AI buttons show saved results. If it doesn't load here, open it in a new tab.</p>
+      <iframe src="https://job-search-pipeline-demo-d429d30e.base44.app" title="Job search pipeline demo" loading="lazy"
+        style="width:100%;height:780px;border:1px solid var(--line);border-radius:var(--radius);background:#fff"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">The demo uses made-up sample data; the real app stays private. <a href="./">Back to all projects</a></div>
+  </footer>
+</body>
+</html>
