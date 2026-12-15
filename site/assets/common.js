@@ -37,6 +37,15 @@
       });
     }
     updateToggle();
+
+    // Projects menu: close it on a click outside or on Escape.
+    const menu = document.querySelector(".nav-menu");
+    if (menu) {
+      document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+      });
+    }
   });
 
   // ---- Colours: one fixed colour per model (light / dark steps of the same hue)
@@ -223,7 +232,7 @@
 
   // Bump ASSET_VERSION (and the ?v= on each page's <script>/<link> tags) whenever the site changes,
   // so browsers fetch the new files instead of mixing cached old ones with new ones.
-  const ASSET_VERSION = "2026-12-13i";
+  const ASSET_VERSION = "2026-12-15a";
 
   async function loadJSON(path) {
     const res = await fetch(`${path}?v=${ASSET_VERSION}`);
