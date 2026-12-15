@@ -6,10 +6,10 @@
   <title>Planning for unusual days · Marlon Do Couto</title>
   <meta name="description" content="Five model versions, from a seasonal baseline to Prophet with Fourier seasonality and a Gaussian mixture for spikes. Interactive backtest results.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a78d6'/><polyline points='5,22 11,15 16,19 22,9 27,13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="assets/site.css?v=2026-12-13i">
-  <script src="assets/common.js?v=2026-12-13i"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-15a">
+  <script src="assets/common.js?v=2026-12-15a"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-  <script defer src="assets/cashflow.js?v=2026-12-13i"></script>
+  <script defer src="assets/cashflow.js?v=2026-12-15a"></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,13 +18,19 @@
       <nav class="nav" aria-label="Main">
         <a href="./">Home</a>
         <a href="about.html">About</a>
-        <a href="weekday-seasonal.html">Cash planning</a>
-        <a href="cash-flow.html" aria-current="page">Unusual days</a>
-        <a href="fx-margin.html">Currency risk</a>
-        <a href="fx-pricing.html">Pricing</a>
-        <a href="ai-steward.html">AI agent</a>
-        <a href="job-pipeline.html">AI app</a>
-        <a href="foundations.html">Foundations</a>
+        <details class="nav-menu">
+          <summary class="current">Projects</summary>
+          <div class="nav-menu-list">
+            <a href="weekday-seasonal.html"><span class="num">1</span>Cash planning</a>
+            <a href="cash-flow.html" aria-current="page"><span class="num">2</span>Unusual days</a>
+            <a href="fx-margin.html"><span class="num">3</span>Currency risk</a>
+            <a href="fx-pricing.html"><span class="num">4</span>Pricing</a>
+            <a href="ai-steward.html"><span class="num">5</span>AI agent</a>
+            <a href="job-pipeline.html"><span class="num">6</span>AI app</a>
+            <hr>
+            <a href="foundations.html"><span class="num">·</span>Foundations</a>
+          </div>
+        </details>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
     </div>
